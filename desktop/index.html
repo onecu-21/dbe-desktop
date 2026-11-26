@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DBE</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="desktop.js" defer></script>
+</head>
+<body>
+  <main>
+    <time id="clock"></time>
+    <p id="date"></p>
+
+    <form id="launch" autocomplete="off">
+      <input id="query" type="text" aria-label="Run an app or open an address"
+             placeholder="App name, app.localhost/…, or a URL" spellcheck="false" autofocus>
+    </form>
+
+    <nav aria-label="System">
+      <a href="http://app.localhost/">Apps</a>
+      <a href="http://file.localhost/">Files</a>
+      <a href="http://config.localhost/">Settings</a>
+      <a href="http://shell.localhost/">Shell</a>
+    </nav>
+  </main>
+</body>
+</html>

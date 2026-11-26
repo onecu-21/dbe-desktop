@@ -1,0 +1,14 @@
+Source: dbe-desktop
+Section: misc
+Priority: optional
+Maintainer: DBE Project <dbe-devel@invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: dbe-desktop
+Architecture: all
+Depends: ${misc:Depends}
+Description: DBE Desktop - the new tab desktop
+ HTML, CSS and JavaScript for the DBE desktop. Installed to /usr/desktop
+ and served by dbe-server as http://desktop.localhost/.

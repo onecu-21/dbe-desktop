@@ -1,0 +1,6 @@
+/debian/.debhelper/
+/debian/dbe-desktop/
+/debian/files
+/debian/*.substvars
+/debian/*.debhelper
+/debian/debhelper-build-stamp
