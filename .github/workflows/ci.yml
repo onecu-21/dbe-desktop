@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to build instead of the one that triggered the caller
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  # github.workflow is the caller's name when this runs via workflow_call, so a
+  # nightly or release run never cancels the push/PR run on the same ref.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Platform coverage
+#
+# The desktop is plain HTML/CSS/JS (an architecture-independent package), but
+# DBE itself supports Intel64 (amd64) only, so it is built on x64 runners.
+
+jobs:
+  check:
+    name: JavaScript syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - name: node --check
+        run: |
+          find desktop -name '*.js' -print0 | xargs -0 -n1 node --check
+
+  deb:
+    name: Debian package
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Install build tools
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential debhelper dpkg-dev ca-certificates git
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          path: src
+      - name: Build
+        run: |
+          cd src
+          dpkg-buildpackage -b -us -uc
+          mkdir -p ../dist
+          mv ../*.deb ../dist/
+          dpkg-deb -c ../dist/*.deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dbe-desktop-deb
+          path: dist/*.deb
+          if-no-files-found: error
