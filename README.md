@@ -1,5 +1,7 @@
 # dbe-desktop
 
+English · [한국어](README.ko-KR.md)
+
 The DBE desktop: the site Chromium shows as its new tab page, at `http://desktop.localhost/`. Plain HTML, CSS and JavaScript with no build step. License: GPL-2.0-or-later.
 
 | Path | Installed to |
